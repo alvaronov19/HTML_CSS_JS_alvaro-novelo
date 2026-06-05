@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos estructurados (JSON-LD)</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": "Mochila Universitaria Pro",
+      "description": "Mochila espaciosa y resistente, ideal para llevar laptop y libros a la universidad.",
+      "image": "https://via.placeholder.com/400.png?text=Mochila",
+      "sku": "MOCH-001",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.mitienda.com/mochila-pro",
+        "priceCurrency": "MXN",
+        "price": "850.00",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "120"
+      }
+    }
+    </script>
+</head>
+<body>
+    <h1>Mochila Universitaria Pro</h1>
+    <p><strong>Precio:</strong> $850.00 MXN</p>
+    <p><strong>Descripción:</strong> Mochila espaciosa y resistente.</p>
+</body>
+</html>

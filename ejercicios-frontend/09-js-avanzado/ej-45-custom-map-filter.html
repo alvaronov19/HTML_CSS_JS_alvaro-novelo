@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Map y Filter</title>
+    <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+    <h2>Implementación manual de Map y Filter</h2>
+    <p>Abre la consola (F12) para ver los resultados.</p>
+
+    <script>
+        function miMap(arr, fn) {
+            const resultado = [];
+            for (let i = 0; i < arr.length; i++) {
+                resultado.push(fn(arr[i], i, arr));
+            }
+            return resultado;
+        }
+
+        function miFilter(arr, fn) {
+            const resultado = [];
+            for (let i = 0; i < arr.length; i++) {
+                if (fn(arr[i], i, arr)) {
+                    resultado.push(arr[i]);
+                }
+            }
+            return resultado;
+        }
+
+        const numeros = [1, 2, 3, 4, 5, 6];
+
+        const duplicados = miMap(numeros, n => n * 2);
+        console.log("Original:", numeros);
+        console.log("miMap (x2):", duplicados);
+
+        const pares = miFilter(numeros, n => n % 2 === 0);
+        console.log("miFilter (pares):", pares);
+    </script>
+</body>
+</html>

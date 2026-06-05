@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista estilizada</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px;}
+
+        .lista-custom {
+            list-style: none;
+            padding-left: 0;
+            max-width: 300px;
+        }
+
+        .lista-custom li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            transition: color 0.2s ease;
+            cursor: default;
+        }
+
+        .lista-custom li::before {
+            content: "✨";
+            margin-right: 8px;
+        }
+
+        .lista-custom li:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <h2>Mis tareas</h2>
+    <ul class="lista-custom">
+        <li>Aprender Flexbox y Grid</li>
+        <li>Practicar selectores de CSS</li>
+        <li>Hacer ejercicio</li>
+        <li>Tomar café</li>
+    </ul>
+</body>
+</html>

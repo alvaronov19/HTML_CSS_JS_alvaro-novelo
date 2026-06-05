@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Throttle</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; height: 3000px; }
+        .fixed { position: fixed; top: 20px; left: 20px; background: white; padding: 10px; border: 1px solid #ccc;}
+    </style>
+</head>
+<body>
+    <div class="fixed">
+        <h2>Throttle de Scroll</h2>
+        <p>Abre la consola (F12) y haz scroll hacia abajo.</p>
+        <p>Posición: <span id="pos">0</span>px</p>
+    </div>
+
+    <script>
+        function throttle(fn, ms) {
+            let lastCall = 0;
+            return function(...args) {
+                const now = new Date().getTime();
+                if (now - lastCall >= ms) {
+                    lastCall = now;
+                    fn.apply(this, args);
+                }
+            };
+        }
+
+        const spanPos = document.getElementById('pos');
+
+        window.addEventListener('scroll', throttle(() => {
+            const scrollY = window.scrollY;
+            spanPos.textContent = scrollY;
+            console.log("Posición del scroll:", scrollY);
+        }, 200));
+    </script>
+</body>
+</html>

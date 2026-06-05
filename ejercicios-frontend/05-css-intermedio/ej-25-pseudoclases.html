@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudoclases y pseudoelementos</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; }
+        
+        .form-row { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        form input:first-of-type {
+            border: 2px solid blue;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: red;
+            background-color: #ffe6e6;
+        }
+
+        label.req::after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Formulario con Pseudoclases</h2>
+    <form action="#">
+        <div class="form-row">
+            <label class="req" for="name">Nombre</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+        </div>
+
+        <div class="form-row">
+            <label class="req" for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+        </div>
+
+        <div class="form-row">
+            <label for="optional">Campo Opcional</label>
+            <input type="text" id="optional" name="optional" placeholder="No requerido">
+        </div>
+    </form>
+</body>
+</html>

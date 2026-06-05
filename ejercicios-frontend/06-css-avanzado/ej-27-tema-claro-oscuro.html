@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema claro y oscuro</title>
+    <style>
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #333333;
+            --color-primary: #007bff;
+        }
+
+        body.dark {
+            --color-bg: #1e1e1e;
+            --color-text: #f0f0f0;
+            --color-primary: #ffaa00;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding: 40px;
+            text-align: center;
+        }
+
+        button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <h1>Temas con Custom Properties</h1>
+    <p>Este texto se adapta al color definido en la variable --color-text.</p>
+    
+    <button id="btnTema">Cambiar a Tema Oscuro</button>
+
+    <script>
+        const btn = document.getElementById('btnTema');
+        
+        btn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            
+            if (document.body.classList.contains('dark')) {
+                btn.textContent = 'Cambiar a Tema Claro';
+            } else {
+                btn.textContent = 'Cambiar a Tema Oscuro';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Funciones y Parámetros</title>
+    <style>body { font-family: sans-serif; padding: 30px; }</style>
+</head>
+<body>
+    <h2>Ejercicio 35: Funciones y parámetros por defecto</h2>
+    <p>Revisa la consola (F12) para ver cómo funciona el parámetro por defecto <code>idioma='es'</code>.</p>
+    
+    <script>
+        function saludar(nombre, idioma = 'es') {
+            if (idioma === 'es') {
+                return `Hola, ${nombre}`;
+            } else if (idioma === 'en') {
+                return `Hello, ${nombre}`;
+            } else {
+                return `[Idioma no soportado] Hola, ${nombre}`;
+            }
+        }
+
+        console.log("--- Probando la función saludar ---");
+        
+        const saludo1 = saludar("Álvaro");
+        console.log("Prueba 1 (sin idioma):", saludo1);
+        
+        const saludo2 = saludar("John", "en");
+        console.log("Prueba 2 (con 'en'):", saludo2);
+        
+        const saludo3 = saludar("María", "es");
+        console.log("Prueba 3 (con 'es'):", saludo3);
+    </script>
+</body>
+</html>

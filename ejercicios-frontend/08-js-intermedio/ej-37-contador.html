@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; margin-top: 50px; }
+        #valor { font-size: 4rem; font-weight: bold; margin: 20px; }
+        button { font-size: 1.5rem; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="valor">0</div>
+    <div>
+        <button id="btnRestar">-</button>
+        <button id="btnSumar">+</button>
+    </div>
+
+    <script>
+        const valorEl = document.getElementById('valor');
+        const btnRestar = document.getElementById('btnRestar');
+        const btnSumar = document.getElementById('btnSumar');
+
+        let contador = 0;
+
+        btnSumar.addEventListener('click', () => {
+            contador++;
+            valorEl.textContent = contador;
+        });
+
+        btnRestar.addEventListener('click', () => {
+            if (contador > 0) {
+                contador--;
+                valorEl.textContent = contador;
+            }
+        });
+    </script>
+</body>
+</html>

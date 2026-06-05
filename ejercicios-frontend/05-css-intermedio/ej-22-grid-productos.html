@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid de productos</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #eee;}
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .producto {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .producto img {
+            width: 100%;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Galería (Redimensiona la ventana para probar)</h2>
+    <div class="galeria">
+        <div class="producto">
+            <img src="https://via.placeholder.com/300x200" alt="Prod">
+            <h3>Producto A</h3>
+            <p>$100</p>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/300x200" alt="Prod">
+            <h3>Producto B</h3>
+            <p>$120</p>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/300x200" alt="Prod">
+            <h3>Producto C</h3>
+            <p>$150</p>
+        </div>
+        <div class="producto">
+            <img src="https://via.placeholder.com/300x200" alt="Prod">
+            <h3>Producto D</h3>
+            <p>$200</p>
+        </div>
+    </div>
+</body>
+</html>

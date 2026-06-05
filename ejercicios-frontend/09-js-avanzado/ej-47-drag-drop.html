@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop</title>
+    <style>
+        body { font-family: sans-serif; display: flex; gap: 20px; padding: 20px; }
+        .columna { 
+            width: 250px; min-height: 300px; 
+            background: #f0f0f0; border-radius: 8px; padding: 10px; 
+        }
+        .tarjeta { 
+            background: white; padding: 15px; margin-bottom: 10px; 
+            border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+    <div class="columna" id="porHacer">
+        <h3>Por hacer</h3>
+        <div class="tarjeta" draggable="true" id="t1">Tarea 1</div>
+        <div class="tarjeta" draggable="true" id="t2">Tarea 2</div>
+    </div>
+    
+    <div class="columna" id="hecho">
+        <h3>Hecho</h3>
+    </div>
+
+    <script>
+        const tarjetas = document.querySelectorAll('.tarjeta');
+        const columnas = document.querySelectorAll('.columna');
+
+        tarjetas.forEach(tarjeta => {
+            tarjeta.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', e.target.id);
+            });
+        });
+
+        columnas.forEach(columna => {
+            columna.addEventListener('dragover', (e) => {
+                e.preventDefault(); 
+            });
+
+            columna.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const idTarjeta = e.dataTransfer.getData('text/plain');
+                const tarjeta = document.getElementById(idTarjeta);
+                if (tarjeta) {
+                    columna.appendChild(tarjeta);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

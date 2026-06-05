@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imágenes responsivas</title>
+</head>
+<body>
+    <h2>Imagen responsiva con &lt;picture&gt;</h2>
+    
+    <picture>
+        <source media="(min-width: 1024px)" srcset="https://via.placeholder.com/1024x400.png?text=Desktop+1x 1x, https://via.placeholder.com/2048x800.png?text=Desktop+Retina+2x 2x">
+        <source media="(min-width: 768px)" srcset="https://via.placeholder.com/768x300.png?text=Tablet">
+        <img src="https://via.placeholder.com/320x200.png?text=Mobile" alt="Ejemplo responsiva" style="width: 100%; max-width: 1024px;">
+    </picture>
+</body>
+</html>

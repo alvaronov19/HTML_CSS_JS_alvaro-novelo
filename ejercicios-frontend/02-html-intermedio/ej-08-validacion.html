@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación nativa</title>
+</head>
+<body>
+    <h2>Formulario de Registro (Con Validación)</h2>
+    <form action="#" method="POST">
+        <p>
+            Nombre: 
+            <input type="text" name="nombre" required minlength="3" title="Mínimo 3 caracteres">
+        </p>
+        <p>
+            Correo Electrónico: 
+            <input type="email" name="email" required pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" title="Debe ser un correo electrónico válido">
+        </p>
+        <p>
+            Contraseña: 
+            <input type="password" name="password" required minlength="8" title="Mínimo 8 caracteres">
+        </p>
+        <p>
+            Fecha de Nacimiento: 
+            <input type="date" name="fecha_nacimiento" required max="2026-06-05">
+        </p>
+        <p>
+            Sexo:
+            <input type="radio" name="sexo" value="femenino" required> Femenino
+            <input type="radio" name="sexo" value="masculino"> Masculino
+            <input type="radio" name="sexo" value="otro"> Otro
+        </p>
+        <p>
+            Intereses:
+            <input type="checkbox" name="intereses" value="tecnologia"> Tecnología
+            <input type="checkbox" name="intereses" value="deportes"> Deportes
+            <input type="checkbox" name="intereses" value="musica"> Música
+        </p>
+        <p>
+            País:
+            <select name="pais" required>
+                <option value="">-- Selecciona un país --</option>
+                <option value="es">España</option>
+                <option value="mx">México</option>
+                <option value="ar">Argentina</option>
+                <option value="co">Colombia</option>
+            </select>
+        </p>
+        <p>
+            <button type="submit">Registrarse</button>
+        </p>
+    </form>
+</body>
+</html>

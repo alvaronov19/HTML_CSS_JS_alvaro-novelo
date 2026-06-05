@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de registro</title>
+</head>
+<body>
+    <h2>Formulario de Registro</h2>
+    <form action="#" method="POST">
+        <p>
+            Nombre: <input type="text" name="nombre">
+        </p>
+        <p>
+            Correo Electrónico: <input type="email" name="email">
+        </p>
+        <p>
+            Contraseña: <input type="password" name="password">
+        </p>
+        <p>
+            Fecha de Nacimiento: <input type="date" name="fecha_nacimiento">
+        </p>
+        <p>
+            Sexo:
+            <input type="radio" name="sexo" value="femenino"> Femenino
+            <input type="radio" name="sexo" value="masculino"> Masculino
+            <input type="radio" name="sexo" value="otro"> Otro
+        </p>
+        <p>
+            Intereses:
+            <input type="checkbox" name="intereses" value="tecnologia"> Tecnología
+            <input type="checkbox" name="intereses" value="deportes"> Deportes
+            <input type="checkbox" name="intereses" value="musica"> Música
+        </p>
+        <p>
+            País:
+            <select name="pais">
+                <option value="es">España</option>
+                <option value="mx">México</option>
+                <option value="ar">Argentina</option>
+                <option value="co">Colombia</option>
+                <option value="cl">Chile</option>
+            </select>
+        </p>
+        <p>
+            <button type="submit">Registrarse</button>
+        </p>
+    </form>
+</body>
+</html>

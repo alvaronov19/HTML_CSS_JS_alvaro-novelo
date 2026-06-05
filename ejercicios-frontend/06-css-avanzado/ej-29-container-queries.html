@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container Queries</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #eee; }
+
+        .wrapper {
+            container-type: inline-size; 
+            border: 2px dashed #999;
+            padding: 10px;
+            max-width: 800px;
+            background-color: white;
+            resize: horizontal; 
+            overflow: auto;     
+        }
+
+        .tarjeta {
+            display: flex;
+            flex-direction: column;
+            background-color: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .tarjeta-info {
+            padding: 15px;
+        }
+
+        @container (min-width: 400px) {
+            .tarjeta {
+                flex-direction: row;
+            }
+            .tarjeta img {
+                width: 250px;
+                height: auto;
+            }
+            .tarjeta-info {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Container Queries (@container)</h2>
+    <p>Haz clic y arrastra la esquina inferior derecha de la caja punteada para hacerla más pequeña o más ancha.</p>
+
+    <div class="wrapper">
+        <div class="tarjeta">
+            <img src="https://via.placeholder.com/400x300" alt="Paisaje">
+            <div class="tarjeta-info">
+                <h3>Tarjeta Adaptativa</h3>
+                <p>El poder de los Container Queries es hacer componentes aislados y verdaderamente modulares.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

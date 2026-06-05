@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Debounce Search</title>
+    <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+    <h2>Buscador con Debounce</h2>
+    <input type="text" id="buscador" placeholder="Escribe para buscar..." style="padding: 5px; width: 250px;">
+    <p>Buscando: <span id="resultadoBuscado" style="font-weight: bold; color: blue;">(nada)</span></p>
+
+    <script>
+        const input = document.getElementById('buscador');
+        const resultado = document.getElementById('resultadoBuscado');
+        let timeoutId;
+
+        input.addEventListener('input', (e) => {
+            clearTimeout(timeoutId);
+
+            timeoutId = setTimeout(() => {
+                resultado.textContent = e.target.value || '(nada)';
+                console.log('Se ejecutó la búsqueda real para:', e.target.value);
+            }, 300);
+        });
+    </script>
+</body>
+</html>

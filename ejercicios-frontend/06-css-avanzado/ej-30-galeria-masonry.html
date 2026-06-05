@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Masonry</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f5f5f5;}
+
+        .masonry {
+            column-count: 3;
+            column-gap: 20px;
+        }
+
+        .item {
+            background-color: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            break-inside: avoid; 
+        }
+
+        .alto-1 { min-height: 100px; border-top: 5px solid #ff4757; }
+        .alto-2 { min-height: 250px; border-top: 5px solid #2ed573; }
+        .alto-3 { min-height: 150px; border-top: 5px solid #1e90ff; }
+        .alto-4 { min-height: 300px; border-top: 5px solid #ffa502; }
+        .alto-5 { min-height: 200px; border-top: 5px solid #3742fa; }
+
+        @media (max-width: 768px) {
+            .masonry { column-count: 2; }
+        }
+        @media (max-width: 480px) {
+            .masonry { column-count: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h2>Galería tipo Pinterest (CSS Columns)</h2>
+    <p>Tarjetas que se acomodan verticalmente llenando huecos gracias a CSS Columns.</p>
+    
+    <div class="masonry">
+        <div class="item alto-1">Tarjeta 1</div>
+        <div class="item alto-2">Tarjeta 2 (Más alta)</div>
+        <div class="item alto-3">Tarjeta 3</div>
+        <div class="item alto-4">Tarjeta 4 (Muy alta)</div>
+        <div class="item alto-5">Tarjeta 5</div>
+        <div class="item alto-3">Tarjeta 6</div>
+        <div class="item alto-2">Tarjeta 7</div>
+    </div>
+</body>
+</html>

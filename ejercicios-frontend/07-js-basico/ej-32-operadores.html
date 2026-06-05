@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Operadores y condicionales</title>
+    <style>body { font-family: sans-serif; padding: 30px; }</style>
+</head>
+<body>
+    <h2>Ejercicio 32: Operadores y condicionales</h2>
+    <p>Revisa la consola (F12) para ver la ejecución.</p>
+    
+    <script>
+        function esMayorDeEdad(edad) {
+            return edad >= 18;
+        }
+
+        const edadPrueba1 = 20;
+        
+        if (esMayorDeEdad(edadPrueba1)) {
+            console.log(`Tienes ${edadPrueba1} años. Eres MAYOR de edad. Acceso concedido.`);
+        } else {
+            console.log(`Tienes ${edadPrueba1} años. Eres MENOR de edad. Acceso denegado.`);
+        }
+
+        const edadPrueba2 = 16;
+        
+        if (esMayorDeEdad(edadPrueba2)) {
+            console.log(`Tu amigo tiene ${edadPrueba2} años. Es MAYOR de edad. Acceso concedido.`);
+        } else {
+            console.log(`Tu amigo tiene ${edadPrueba2} años. Es MENOR de edad. Acceso denegado.`);
+        }
+    </script>
+</body>
+</html>

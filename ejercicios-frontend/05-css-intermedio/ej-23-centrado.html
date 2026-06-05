@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centrado perfecto</title>
+    <style>
+        body, html {
+            margin: 0;
+            height: 100%;
+            font-family: sans-serif;
+        }
+        
+        .caja {
+            background-color: #28a745;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Centrado Perfecto</h2>
+        <p><strong>Comentario:</strong> Yo me quedaría con <strong>Grid (place-items: center)</strong> si mi único objetivo es centrar un elemento aislado porque es una sola línea de código muy limpia. Sin embargo, uso <strong>Flexbox</strong> más a menudo en la vida real porque normalmente tengo varios elementos en ese eje que necesito alinear.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Closures</title>
+    <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+    <h2>Closure: Contador Privado</h2>
+    <p>Abre la consola (F12) para interactuar con el contador.</p>
+
+    <script>
+        function crearContador() {
+            let valorInterno = 0;
+
+            return {
+                incrementar: function() {
+                    valorInterno++;
+                },
+                decrementar: function() {
+                    valorInterno--;
+                },
+                valor: function() {
+                    return valorInterno;
+                },
+                resetear: function() {
+                    valorInterno = 0;
+                }
+            };
+        }
+
+        const miContador = crearContador();
+        
+        console.log("Valor inicial:", miContador.valor());
+        miContador.incrementar();
+        miContador.incrementar();
+        console.log("Después de 2 incrementos:", miContador.valor());
+        miContador.decrementar();
+        console.log("Después de 1 decremento:", miContador.valor());
+        
+        console.log("Intento de acceso directo (undefined):", miContador.valorInterno);
+    </script>
+</body>
+</html>

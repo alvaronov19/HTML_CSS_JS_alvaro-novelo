@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Promise.all</title>
+    <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+    <h2>Peticiones Paralelas (Promise.all)</h2>
+    <button id="btnCargar">Cargar Datos</button>
+    <div id="resultados" style="margin-top: 20px;"></div>
+
+    <script>
+        const btn = document.getElementById('btnCargar');
+        const divResultados = document.getElementById('resultados');
+
+        btn.addEventListener('click', async () => {
+            divResultados.innerHTML = 'Cargando...';
+            const inicio = performance.now();
+
+            try {
+                const [respUsers, respPosts, respComments] = await Promise.all([
+                    fetch('https://jsonplaceholder.typicode.com/users'),
+                    fetch('https://jsonplaceholder.typicode.com/posts'),
+                    fetch('https://jsonplaceholder.typicode.com/comments')
+                ]);
+
+                const users = await respUsers.json();
+                const posts = await respPosts.json();
+                const comments = await respComments.json();
+
+                const fin = performance.now();
+                const tiempoTotal = (fin - inicio).toFixed(2);
+
+                divResultados.innerHTML = `
+                    <p>Usuarios: ${users.length}</p>
+                    <p>Posts: ${posts.length}</p>
+                    <p>Comentarios: ${comments.length}</p>
+                    <p><strong>Tiempo total: ${tiempoTotal} ms</strong></p>
+                `;
+            } catch (error) {
+                divResultados.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

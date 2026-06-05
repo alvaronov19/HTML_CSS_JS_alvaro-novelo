@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini SPA</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; }
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; cursor: pointer; }
+        nav a:hover { text-decoration: underline; }
+        #app { padding: 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a data-link="/">Inicio</a>
+        <a data-link="/about">Acerca de</a>
+        <a data-link="/contact">Contacto</a>
+    </nav>
+    <div id="app"></div>
+
+    <script>
+        const app = document.getElementById('app');
+
+        const rutas = {
+            '/': '<h1>Inicio</h1><p>Bienvenido a la página principal de nuestra SPA.</p>',
+            '/about': '<h1>Acerca de</h1><p>Somos una empresa que hace código sin recargar la página.</p>',
+            '/contact': '<h1>Contacto</h1><p>Escríbenos a hola@spa.com</p>'
+        };
+
+        function renderizarRuta(path) {
+            const contenido = rutas[path] || '<h1>404</h1><p>Página no encontrada</p>';
+            app.innerHTML = contenido;
+        }
+
+        document.addEventListener('click', e => {
+            if (e.target.matches('[data-link]')) {
+                e.preventDefault();
+                const path = e.target.getAttribute('data-link');
+                window.history.pushState({}, '', path);
+                renderizarRuta(path);
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            renderizarRuta(window.location.pathname);
+        });
+
+        // Al cargar la página por primera vez
+        const rutaInicial = window.location.pathname;
+        renderizarRuta(rutaInicial === '/' || !rutas[rutaInicial] ? '/' : rutaInicial);
+    </script>
+</body>
+</html>
